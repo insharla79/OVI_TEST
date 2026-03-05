@@ -1,0 +1,197 @@
+<Application x:Class="OVI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- ═══════════════════════════════════════════
+             컬러 팔레트
+             #2b2b2b : 메인 배경
+             #3c3c3c : 패널 배경
+             #505050 : 테두리/강조
+             #1e1e1e : 타이틀바 배경
+             #00b4d8 : 시안 액센트
+             #e0e0e0 : 기본 텍스트
+             #a0a0a0 : 비활성 텍스트
+        ═══════════════════════════════════════════ -->
+
+        <SolidColorBrush x:Key="BrushBackground"    Color="#2b2b2b"/>
+        <SolidColorBrush x:Key="BrushPanel"         Color="#3c3c3c"/>
+        <SolidColorBrush x:Key="BrushBorder"        Color="#505050"/>
+        <SolidColorBrush x:Key="BrushTitleBar"      Color="#1e1e1e"/>
+        <SolidColorBrush x:Key="BrushAccent"        Color="#00b4d8"/>
+        <SolidColorBrush x:Key="BrushText"          Color="#e0e0e0"/>
+        <SolidColorBrush x:Key="BrushTextMuted"     Color="#a0a0a0"/>
+        <SolidColorBrush x:Key="BrushButtonHover"   Color="#505050"/>
+        <SolidColorBrush x:Key="BrushButtonPressed" Color="#00b4d8"/>
+
+        <!-- 기본 Window 스타일 -->
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource BrushBackground}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrushText}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize"   Value="12"/>
+        </Style>
+
+        <!-- 기본 TextBlock -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushText}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize"   Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- 기본 Label -->
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource BrushText}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize"   Value="12"/>
+        </Style>
+
+        <!-- Button 스타일 -->
+        <Style TargetType="Button">
+            <Setter Property="Background"   Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"   Value="{StaticResource BrushText}"/>
+            <Setter Property="BorderBrush"  Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"      Value="12,4"/>
+            <Setter Property="MinHeight"    Value="28"/>
+            <Setter Property="FontFamily"   Value="Segoe UI"/>
+            <Setter Property="FontSize"     Value="12"/>
+            <Setter Property="Cursor"       Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource BrushButtonHover}"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="{StaticResource BrushButtonPressed}"/>
+                                <Setter Property="Foreground" Value="#2b2b2b"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#888888"/>
+                                <Setter Property="BorderBrush" Value="#4a4a4a"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- TextBox 스타일 -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background"      Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"      Value="{StaticResource BrushText}"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="8,4"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="FontSize"        Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ComboBox 스타일 -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Background"      Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"      Value="{StaticResource BrushText}"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="8,4"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="FontSize"        Value="12"/>
+        </Style>
+
+        <!-- ProgressBar 스타일 -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Background"  Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"  Value="{StaticResource BrushAccent}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
+            <Setter Property="Height"      Value="14"/>
+        </Style>
+
+        <!-- CheckBox 스타일 -->
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource BrushText}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <!-- RadioButton 스타일 -->
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource BrushText}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <!-- GroupBox 스타일 -->
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground"      Value="{StaticResource BrushAccent}"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="8"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="FontSize"        Value="12"/>
+        </Style>
+
+        <!-- TabControl 스타일 -->
+        <Style TargetType="TabControl">
+            <Setter Property="Background"      Value="{StaticResource BrushBackground}"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Background"  Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"  Value="{StaticResource BrushTextMuted}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
+            <Setter Property="Padding"     Value="16,6"/>
+            <Setter Property="FontFamily"  Value="Segoe UI"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource BrushBorder}"/>
+                    <Setter Property="Foreground" Value="{StaticResource BrushAccent}"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="IsSelected"  Value="False"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Background" Value="#484848"/>
+                    <Setter Property="Foreground" Value="#c0c0c0"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- DataGrid / ListView 스타일 -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background"          Value="{StaticResource BrushPanel}"/>
+            <Setter Property="Foreground"          Value="{StaticResource BrushText}"/>
+            <Setter Property="BorderBrush"         Value="{StaticResource BrushBorder}"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BrushBorder}"/>
+            <Setter Property="VerticalGridLinesBrush"   Value="{StaticResource BrushBorder}"/>
+            <Setter Property="RowBackground"            Value="{StaticResource BrushPanel}"/>
+            <Setter Property="AlternatingRowBackground" Value="#444444"/>
+            <Setter Property="FontFamily"          Value="Segoe UI"/>
+            <Setter Property="FontSize"            Value="12"/>
+        </Style>
+
+        <!-- ScrollBar 스타일 -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="{StaticResource BrushBackground}"/>
+        </Style>
+
+    </Application.Resources>
+</Application>

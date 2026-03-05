@@ -1,0 +1,7 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/resources">
+    <!-- Add logo and other images here -->
+    <!-- <file>images/logo.png</file> -->
+  </qresource>
+</RCC>

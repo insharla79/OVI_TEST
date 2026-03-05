@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SystemLogView</class>
+ <widget class="QWidget" name="SystemLogView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+   <property name="spacing"><number>8</number></property>
+   <!-- Log widget container -->
+   <item>
+    <widget class="QGroupBox" name="grpLog">
+     <property name="title"><string>System Log</string></property>
+     <layout class="QVBoxLayout" name="logLayout">
+      <property name="contentsMargins"><number>4</number><number>16</number><number>4</number><number>4</number></property>
+      <!-- LogWidget inserted in code -->
+     </layout>
+    </widget>
+   </item>
+   <!-- Alarm Monitor -->
+   <item>
+    <widget class="QGroupBox" name="grpAlarm">
+     <property name="title"><string>Alarm Monitor</string></property>
+     <layout class="QHBoxLayout" name="alarmLayout">
+      <property name="contentsMargins"><number>12</number><number>16</number><number>12</number><number>12</number></property>
+      <property name="spacing"><number>12</number></property>
+      <!-- CRITICAL -->
+      <item>
+       <widget class="QWidget" name="critWidget" native="true">
+        <layout class="QVBoxLayout" name="critLayout">
+         <item>
+          <widget class="QLabel" name="lblCritical">
+           <property name="text"><string>CRITICAL</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string notr="true">background-color: #3a0d0d; color: #ef4444; border: 1px solid #7f1d1d; border-radius: 4px; padding: 4px 8px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="listCritical">
+           <property name="styleSheet"><string notr="true">QListWidget { background-color: #1a0505; border: 1px solid #7f1d1d; } QListWidget::item { color: #ef4444; padding: 2px; }</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <!-- WARNING -->
+      <item>
+       <widget class="QWidget" name="warnWidget" native="true">
+        <layout class="QVBoxLayout" name="warnLayout">
+         <item>
+          <widget class="QLabel" name="lblWarning">
+           <property name="text"><string>WARNING</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string notr="true">background-color: #3a2a0d; color: #fbbf24; border: 1px solid #7f5a00; border-radius: 4px; padding: 4px 8px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="listWarning">
+           <property name="styleSheet"><string notr="true">QListWidget { background-color: #1a1005; border: 1px solid #7f5a00; } QListWidget::item { color: #fbbf24; padding: 2px; }</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <!-- INFO -->
+      <item>
+       <widget class="QWidget" name="infoWidget" native="true">
+        <layout class="QVBoxLayout" name="infoLayout">
+         <item>
+          <widget class="QLabel" name="lblInfo">
+           <property name="text"><string>INFO</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string notr="true">background-color: #0d1a3a; color: #60a5fa; border: 1px solid #1d4ed8; border-radius: 4px; padding: 4px 8px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="listInfo">
+           <property name="styleSheet"><string notr="true">QListWidget { background-color: #050d1a; border: 1px solid #1d4ed8; } QListWidget::item { color: #60a5fa; padding: 2px; }</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

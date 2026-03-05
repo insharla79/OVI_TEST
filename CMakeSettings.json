@@ -1,0 +1,80 @@
+{
+  "configurations": [
+    {
+      "name": "Debug",
+      "generator": "MinGW Makefiles",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}\\build\\Debug",
+      "installRoot": "${projectDir}\\bin\\Debug",
+      "cmakeExecutable": "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+      "cmakeCommandArgs": "",
+      "buildCommandArgs": "-j4",
+      "ctestCommandArgs": "",
+      "variables": [
+        {
+          "name": "CMAKE_PREFIX_PATH",
+          "value": "C:/Qt/6.10.2/mingw_64",
+          "type": "STRING"
+        },
+        {
+          "name": "CMAKE_C_COMPILER",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+          "type": "FILEPATH"
+        },
+        {
+          "name": "CMAKE_CXX_COMPILER",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/g++.exe",
+          "type": "FILEPATH"
+        },
+        {
+          "name": "CMAKE_MAKE_PROGRAM",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/mingw32-make.exe",
+          "type": "FILEPATH"
+        }
+      ],
+      "environments": [
+        {
+          "PATH": "C:/Qt/Tools/mingw1310_64/bin;C:/Qt/6.10.2/mingw_64/bin;${env.PATH}"
+        }
+      ]
+    },
+    {
+      "name": "Release",
+      "generator": "MinGW Makefiles",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}\\build\\Release",
+      "installRoot": "${projectDir}\\bin\\Release",
+      "cmakeExecutable": "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+      "cmakeCommandArgs": "",
+      "buildCommandArgs": "-j4",
+      "ctestCommandArgs": "",
+      "variables": [
+        {
+          "name": "CMAKE_PREFIX_PATH",
+          "value": "C:/Qt/6.10.2/mingw_64",
+          "type": "STRING"
+        },
+        {
+          "name": "CMAKE_C_COMPILER",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+          "type": "FILEPATH"
+        },
+        {
+          "name": "CMAKE_CXX_COMPILER",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/g++.exe",
+          "type": "FILEPATH"
+        },
+        {
+          "name": "CMAKE_MAKE_PROGRAM",
+          "value": "C:/Qt/Tools/mingw1310_64/bin/mingw32-make.exe",
+          "type": "FILEPATH"
+        }
+      ],
+      "environments": [
+        {
+          "PATH": "C:/Qt/Tools/mingw1310_64/bin;C:/Qt/6.10.2/mingw_64/bin;${env.PATH}"
+        }
+      ]
+    }
+  ]
+}

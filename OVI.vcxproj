@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B3C4D5E6-F7A8-49B0-1C2D-3E4F50617283}</ProjectGuid>
+    <Keyword>QtVS_v302</Keyword>
+    <!-- 설치된 최신 Windows 10 SDK 버전을 자동 감지 (VS2017 호환) -->
+    <WindowsTargetPlatformVersion>$([Microsoft.Build.Utilities.ToolLocationHelper]::GetLatestSDKTargetPlatformVersion('Windows', '10.0'))</WindowsTargetPlatformVersion>
+    <!-- 1) Qt VS Tools 확장이 열려있으면 자동 설정됨 (정상 케이스) -->
+    <!-- 2) 그렇지 않으면 아래 경로를 순서대로 탐색 -->
+    <!-- Qt VS Tools 2.x for VS2017 설치 경로 -->
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildExtensionsPath)\QtVisualStudioTools2017</QtMsBuild>
+    <!-- Qt VS Tools 3.x (VS2017/2019/2022 공용) 설치 경로 -->
+    <QtMsBuild Condition="!Exists('$(QtMsBuild)\qt.targets')">$(MSBuildExtensionsPath)\QtVisualStudioTools</QtMsBuild>
+    <!-- MSBuildExtensionsPath32 경로 (32비트 MSBuild 환경) -->
+    <QtMsBuild Condition="!Exists('$(QtMsBuild)\qt.targets')">$(MSBuildExtensionsPath32)\QtVisualStudioTools2017</QtMsBuild>
+    <QtMsBuild Condition="!Exists('$(QtMsBuild)\qt.targets')">$(MSBuildExtensionsPath32)\QtVisualStudioTools</QtMsBuild>
+    <!-- 최종 폴백: 프로젝트 로컬 폴더 (Directory.Build.props에서 직접 경로 지정 가능) -->
+    <QtMsBuild Condition="!Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <ImportGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <ImportGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="QtSettings">
+    <QtInstall>C:\Qt\6.10.2\msvc2019_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtCppExceptions>true</QtCppExceptions>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="QtSettings">
+    <QtInstall>C:\Qt\6.10.2\msvc2019_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtCppExceptions>true</QtCppExceptions>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\bin\Debug\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\build\Debug\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\bin\Release\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\build\Release\</IntDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(MSBuildProjectDirectory)\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(MSBuildProjectDirectory)\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Source files -->
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\main\OVIWidget.cpp" />
+    <ClCompile Include="src\main\MainView.cpp" />
+    <ClCompile Include="src\title\TitleWidget.cpp" />
+    <ClCompile Include="src\common\DisplayWidget.cpp" />
+    <ClCompile Include="src\common\LogWidget.cpp" />
+    <ClCompile Include="src\status\StatusWidget.cpp" />
+    <ClCompile Include="src\sub\SubWidget.cpp" />
+    <ClCompile Include="src\sub\MenuWidget.cpp" />
+    <ClCompile Include="src\sub\CameraView.cpp" />
+    <ClCompile Include="src\sub\SimulatorView.cpp" />
+    <ClCompile Include="src\sub\CommView.cpp" />
+    <ClCompile Include="src\sub\InterlockView.cpp" />
+    <ClCompile Include="src\sub\SystemLogView.cpp" />
+    <ClCompile Include="src\sub\SettingsView.cpp" />
+    <ClCompile Include="src\popup\ExitPopup.cpp" />
+    <ClCompile Include="src\popup\HostConnPopup.cpp" />
+  </ItemGroup>
+
+  <!-- Header files -->
+  <ItemGroup>
+    <ClInclude Include="src\main\OVIWidget.h" />
+    <ClInclude Include="src\main\MainView.h" />
+    <ClInclude Include="src\title\TitleWidget.h" />
+    <ClInclude Include="src\common\DisplayWidget.h" />
+    <ClInclude Include="src\common\LogWidget.h" />
+    <ClInclude Include="src\status\StatusWidget.h" />
+    <ClInclude Include="src\sub\SubWidget.h" />
+    <ClInclude Include="src\sub\MenuWidget.h" />
+    <ClInclude Include="src\sub\CameraView.h" />
+    <ClInclude Include="src\sub\SimulatorView.h" />
+    <ClInclude Include="src\sub\CommView.h" />
+    <ClInclude Include="src\sub\InterlockView.h" />
+    <ClInclude Include="src\sub\SystemLogView.h" />
+    <ClInclude Include="src\sub\SettingsView.h" />
+    <ClInclude Include="src\popup\ExitPopup.h" />
+    <ClInclude Include="src\popup\HostConnPopup.h" />
+  </ItemGroup>
+
+  <!-- Qt UI files (processed by uic) -->
+  <ItemGroup>
+    <QtUic Include="src\main\OVIWidget.ui" />
+    <QtUic Include="src\main\MainView.ui" />
+    <QtUic Include="src\title\TitleWidget.ui" />
+    <QtUic Include="src\common\DisplayWidget.ui" />
+    <QtUic Include="src\common\LogWidget.ui" />
+    <QtUic Include="src\status\StatusWidget.ui" />
+    <QtUic Include="src\sub\SubWidget.ui" />
+    <QtUic Include="src\sub\MenuWidget.ui" />
+    <QtUic Include="src\sub\CameraView.ui" />
+    <QtUic Include="src\sub\SimulatorView.ui" />
+    <QtUic Include="src\sub\CommView.ui" />
+    <QtUic Include="src\sub\InterlockView.ui" />
+    <QtUic Include="src\sub\SystemLogView.ui" />
+    <QtUic Include="src\sub\SettingsView.ui" />
+    <QtUic Include="src\popup\ExitPopup.ui" />
+    <QtUic Include="src\popup\HostConnPopup.ui" />
+  </ItemGroup>
+
+  <!-- Qt Resource files -->
+  <ItemGroup>
+    <QtRcc Include="resources\resources.qrc" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+</Project>

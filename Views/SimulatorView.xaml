@@ -1,0 +1,47 @@
+<Page x:Class="OVI.Views.SimulatorView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BrushBackground}">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+        <!-- 좌측: 이미지 -->
+        <Border Grid.Column="0" Background="Black"
+                BorderBrush="{StaticResource BrushBorder}" BorderThickness="1">
+            <TextBlock Text="IMAGE PREVIEW" Foreground="#333" FontSize="20"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <!-- 우측: 처리 파라미터 -->
+        <ScrollViewer Grid.Column="2">
+            <StackPanel Margin="4">
+                <TabControl Margin="0,0,0,12">
+                    <TabItem Header="Process 1"><TextBlock Text="Processing 1" Margin="8" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+                    <TabItem Header="Process 2"><TextBlock Text="Processing 2" Margin="8" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+                    <TabItem Header="Process 3"><TextBlock Text="Processing 3" Margin="8" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+                </TabControl>
+                <GroupBox Header="Active Filters" Margin="0,0,0,8">
+                    <StackPanel Margin="4">
+                        <CheckBox Content="Gaussian Blur"  Margin="0,4"/>
+                        <CheckBox Content="Threshold"      Margin="0,4"/>
+                        <CheckBox Content="Morphology"     Margin="0,4"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Blob Detection">
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Min Area"/>
+                        <TextBox Text="100" Margin="0,4,0,8"/>
+                        <TextBlock Text="Max Area"/>
+                        <TextBox Text="10000" Margin="0,4,0,8"/>
+                        <TextBlock Text="Circularity"/>
+                        <Slider Minimum="0" Maximum="1" Value="0.5" Margin="0,4"/>
+                        <TextBlock Text="Aspect Ratio"/>
+                        <Slider Minimum="0" Maximum="5" Value="1.0" Margin="0,4"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

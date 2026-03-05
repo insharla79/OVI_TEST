@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="소스 파일">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx</Extensions>
+    </Filter>
+    <Filter Include="헤더 파일">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx</Extensions>
+    </Filter>
+    <Filter Include="UI 파일">
+      <UniqueIdentifier>{71ED8ED8-ACB9-4CE9-BBE1-E33B9B3C1D31}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="리소스 파일">
+      <UniqueIdentifier>{D9D6E242-F8AF-46E4-B9FD-80ECBC20BA3E}</UniqueIdentifier>
+      <Extensions>qrc;rc</Extensions>
+    </Filter>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main\OVIWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main\MainView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\TitleWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\DisplayWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\LogWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\status\StatusWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\SubWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\MenuWidget.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\CameraView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\SimulatorView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\CommView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\InterlockView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\SystemLogView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sub\SettingsView.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\popup\ExitPopup.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="src\popup\HostConnPopup.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="src\main\OVIWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\main\MainView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\title\TitleWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\common\DisplayWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\common\LogWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\status\StatusWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\SubWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\MenuWidget.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\CameraView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\SimulatorView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\CommView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\InterlockView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\SystemLogView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sub\SettingsView.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\popup\ExitPopup.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="src\popup\HostConnPopup.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+  </ItemGroup>
+
+  <ItemGroup>
+    <QtUic Include="src\main\OVIWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\main\MainView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\title\TitleWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\common\DisplayWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\common\LogWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\status\StatusWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\SubWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\MenuWidget.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\CameraView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\SimulatorView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\CommView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\InterlockView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\SystemLogView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\sub\SettingsView.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\popup\ExitPopup.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+    <QtUic Include="src\popup\HostConnPopup.ui">
+      <Filter>UI 파일</Filter>
+    </QtUic>
+  </ItemGroup>
+
+  <ItemGroup>
+    <QtRcc Include="resources\resources.qrc">
+      <Filter>리소스 파일</Filter>
+    </QtRcc>
+  </ItemGroup>
+</Project>

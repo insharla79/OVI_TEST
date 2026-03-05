@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TitleWidget</class>
+ <widget class="QWidget" name="TitleWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1920</width>
+    <height>70</height>
+   </rect>
+  </property>
+  <property name="minimumHeight">
+   <number>70</number>
+  </property>
+  <property name="maximumHeight">
+   <number>70</number>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#TitleWidget {
+    background-color: #1e1e1e;
+    border-bottom: 2px solid #505050;
+}</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="contentsMargins">
+    <number>10</number>
+    <number>0</number>
+    <number>10</number>
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <!-- Logo -->
+   <item>
+    <widget class="QLabel" name="lblLogo">
+     <property name="text">
+      <string>DE&amp;T</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 22px; font-weight: bold; color: #00b4d8; letter-spacing: 2px;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Separator -->
+   <item>
+    <widget class="QFrame" name="sep1">
+     <property name="frameShape">
+      <enum>QFrame::VLine</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #0f3460;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Version -->
+   <item>
+    <widget class="QLabel" name="lblVersion">
+     <property name="text">
+      <string>OVI_Ver5.20260210</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #7090b0; font-size: 11px;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Separator -->
+   <item>
+    <widget class="QFrame" name="sep2">
+     <property name="frameShape">
+      <enum>QFrame::VLine</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #0f3460;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Connection status grid -->
+   <item>
+    <widget class="QWidget" name="connWidget" native="true">
+     <layout class="QGridLayout" name="connGrid">
+      <property name="spacing">
+       <number>4</number>
+      </property>
+      <property name="contentsMargins">
+       <number>0</number>
+       <number>0</number>
+       <number>0</number>
+       <number>0</number>
+      </property>
+      <!-- Row 0 -->
+      <item row="0" column="0">
+       <widget class="QLabel" name="conn_HOST">
+        <property name="text"><string>HOST</string></property>
+        <property name="objectName"><string>conn_HOST</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 1px 6px; font-size: 11px;</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="conn_Cam1">
+        <property name="text"><string>Cam 1</string></property>
+        <property name="objectName"><string>conn_Cam1</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 1px 6px; font-size: 11px;</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="conn_Cam2">
+        <property name="text"><string>Cam 2</string></property>
+        <property name="objectName"><string>conn_Cam2</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 1px 6px; font-size: 11px;</string>
+        </property>
+       </widget>
+      </item>
+      <!-- Row 1 -->
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblConnTitle">
+        <property name="text"><string>연결상태</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #7090b0; font-size: 10px;</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="conn_Cam3">
+        <property name="text"><string>Cam 3</string></property>
+        <property name="objectName"><string>conn_Cam3</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 1px 6px; font-size: 11px;</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="conn_Cam4">
+        <property name="text"><string>Cam 4</string></property>
+        <property name="objectName"><string>conn_Cam4</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 1px 6px; font-size: 11px;</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Separator -->
+   <item>
+    <widget class="QFrame" name="sep3">
+     <property name="frameShape">
+      <enum>QFrame::VLine</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #0f3460;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Seq status -->
+   <item>
+    <widget class="QLabel" name="lblSeqStatus">
+     <property name="text">
+      <string>Seq : Idle</string>
+     </property>
+     <property name="minimumWidth">
+      <number>200</number>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #fbbf24; font-size: 12px; font-weight: bold;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Spacer -->
+   <item>
+    <spacer>
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>40</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <!-- DateTime -->
+   <item>
+    <widget class="QLabel" name="lblDateTime">
+     <property name="text">
+      <string>2026-02-28  00:00:00</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #e0e0e0; font-size: 13px; font-family: 'Consolas';</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Separator -->
+   <item>
+    <widget class="QFrame" name="sep4">
+     <property name="frameShape">
+      <enum>QFrame::VLine</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #0f3460;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Settings button -->
+   <item>
+    <widget class="QPushButton" name="btnSettings">
+     <property name="text">
+      <string>&#9881; Settings</string>
+     </property>
+     <property name="minimumWidth">
+      <number>100</number>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #1e3a5f; color: #e0e0e0; border: 1px solid #2a5298; border-radius: 4px; padding: 4px 12px; font-size: 12px;</string>
+     </property>
+    </widget>
+   </item>
+   <!-- Exit button -->
+   <item>
+    <widget class="QPushButton" name="btnExit">
+     <property name="text">
+      <string>&#10005; 종료</string>
+     </property>
+     <property name="minimumWidth">
+      <number>80</number>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3a1a1a; color: #ef4444; border: 1px solid #7f1d1d; border-radius: 4px; padding: 4px 12px; font-size: 12px; font-weight: bold;</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

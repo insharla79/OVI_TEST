@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MenuWidget</class>
+ <widget class="QWidget" name="MenuWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>44</height>
+   </rect>
+  </property>
+  <property name="minimumHeight">
+   <number>44</number>
+  </property>
+  <property name="maximumHeight">
+   <number>44</number>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#MenuWidget { background-color: #3c3c3c; border-bottom: 1px solid #505050; }</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="contentsMargins">
+    <number>0</number>
+    <number>0</number>
+    <number>0</number>
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QPushButton" name="btnCamera">
+     <property name="text"><string>Camera</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #505050; color: #00b4d8; border-bottom: 3px solid #00b4d8; border-radius: 0px; font-weight: bold;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnSimulator">
+     <property name="text"><string>Simulator</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3c3c3c; color: #a0a0a0; border-bottom: 3px solid transparent; border-radius: 0px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnComm">
+     <property name="text"><string>Comm</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3c3c3c; color: #a0a0a0; border-bottom: 3px solid transparent; border-radius: 0px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnInterlock">
+     <property name="text"><string>Interlock</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3c3c3c; color: #a0a0a0; border-bottom: 3px solid transparent; border-radius: 0px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnSystemLog">
+     <property name="text"><string>SystemLog</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3c3c3c; color: #a0a0a0; border-bottom: 3px solid transparent; border-radius: 0px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnSettings">
+     <property name="text"><string>Settings</string></property>
+     <property name="checkable"><bool>true</bool></property>
+     <property name="minimumHeight"><number>44</number></property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #3c3c3c; color: #a0a0a0; border-bottom: 3px solid transparent; border-radius: 0px;</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

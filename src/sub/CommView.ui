@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CommView</class>
+ <widget class="QWidget" name="CommView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+   <property name="spacing"><number>8</number></property>
+   <!-- HOST Communication Status -->
+   <item>
+    <widget class="QGroupBox" name="grpHostStatus">
+     <property name="title"><string>HOST Communication Status</string></property>
+     <layout class="QHBoxLayout" name="hostStatusLayout">
+      <property name="contentsMargins"><number>12</number><number>16</number><number>12</number><number>12</number></property>
+      <item>
+       <widget class="QLabel" name="lblConnLabel">
+        <property name="text"><string>HOST Server:</string></property>
+        <property name="styleSheet"><string notr="true">color: #7090b0;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblConnStatus">
+        <property name="text"><string>Disconnected</string></property>
+        <property name="styleSheet">
+         <string notr="true">color: #ef4444; background-color: #2e0d0d; border: 1px solid #ef4444; border-radius: 3px; padding: 2px 10px;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblIpLabel">
+        <property name="text"><string>IP : Port</string></property>
+        <property name="styleSheet"><string notr="true">color: #7090b0; margin-left: 16px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblIpPort">
+        <property name="text"><string>--- : ---  (클릭하여 설정)</string></property>
+        <property name="styleSheet"><string notr="true">color: #7090b0; text-decoration: underline;</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer>
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Command test -->
+   <item>
+    <widget class="QGroupBox" name="grpCommandTest">
+     <property name="title"><string>Command Test</string></property>
+     <layout class="QHBoxLayout" name="cmdLayout">
+      <property name="contentsMargins"><number>12</number><number>16</number><number>12</number><number>12</number></property>
+      <item>
+       <widget class="QLabel" name="lblCmd"><property name="text"><string>Command:</string></property></widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="editCommand">
+        <property name="placeholderText"><string>명령어 입력...</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnSend">
+        <property name="text"><string>Send</string></property>
+        <property name="maximumWidth"><number>80</number></property>
+        <property name="styleSheet"><string notr="true">background-color: #1a3a1a; color: #4ade80; border: 1px solid #4ade80; border-radius: 4px; padding: 4px 12px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClear">
+        <property name="text"><string>Clear</string></property>
+        <property name="maximumWidth"><number>70</number></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Packet log -->
+   <item>
+    <widget class="QGroupBox" name="grpPacketLog">
+     <property name="title"><string>Packet Log</string></property>
+     <layout class="QVBoxLayout" name="packetLogLayout">
+      <property name="contentsMargins"><number>8</number><number>16</number><number>8</number><number>8</number></property>
+      <item>
+       <widget class="QTableWidget" name="tablePacket">
+        <property name="rowCount"><number>0</number></property>
+        <property name="columnCount"><number>5</number></property>
+        <attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

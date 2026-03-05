@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CameraView</class>
+ <widget class="QWidget" name="CameraView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+   <property name="spacing"><number>8</number></property>
+   <!-- Left: Camera preview -->
+   <item>
+    <layout class="QVBoxLayout" name="leftLayout">
+     <item>
+      <widget class="QLabel" name="lblCamPreview">
+       <property name="text"><string>Camera Preview</string></property>
+       <property name="alignment"><set>Qt::AlignCenter</set></property>
+       <property name="styleSheet"><string notr="true">background-color: #000000; color: #333355;</string></property>
+      </widget>
+     </item>
+     <!-- Action panel -->
+     <item>
+      <layout class="QHBoxLayout" name="actionLayout">
+       <item>
+        <widget class="QPushButton" name="btnLive">
+         <property name="text"><string>LIVE</string></property>
+         <property name="styleSheet"><string notr="true">background-color: #1a3a1a; color: #4ade80; border: 1px solid #4ade80; border-radius: 4px; padding: 6px 16px; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnStop">
+         <property name="text"><string>STOP</string></property>
+         <property name="enabled"><bool>false</bool></property>
+         <property name="styleSheet"><string notr="true">background-color: #3a1a1a; color: #ef4444; border: 1px solid #ef4444; border-radius: 4px; padding: 6px 16px; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnGrab">
+         <property name="text"><string>GRAB</string></property>
+         <property name="styleSheet"><string notr="true">background-color: #1a2a3a; color: #00b4d8; border: 1px solid #00b4d8; border-radius: 4px; padding: 6px 16px; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSave">
+         <property name="text"><string>SAVE</string></property>
+         <property name="styleSheet"><string notr="true">background-color: #2a1a3a; color: #a78bfa; border: 1px solid #a78bfa; border-radius: 4px; padding: 6px 16px; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblStatus">
+         <property name="text"><string>Status: STOP</string></property>
+         <property name="styleSheet"><string notr="true">color: #fbbf24; font-weight: bold;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <!-- Right: Camera settings panel -->
+   <item>
+    <widget class="QWidget" name="settingsPanel" native="true">
+     <property name="minimumWidth"><number>320</number></property>
+     <property name="maximumWidth"><number>360</number></property>
+     <layout class="QVBoxLayout" name="settingsLayout">
+      <property name="contentsMargins"><number>0</number><number>0</number><number>0</number><number>0</number></property>
+      <!-- Camera parameter tabs -->
+      <item>
+       <widget class="QTabWidget" name="tabCamParams">
+        <widget class="QWidget" name="tabCam1">
+         <attribute name="title"><string>Camera 1</string></attribute>
+         <layout class="QFormLayout" name="formCam1">
+          <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+          <item row="0" column="0"><widget class="QLabel" name="lbl1_exp"><property name="text"><string>Exposure Time (µs)</string></property></widget></item>
+          <item row="0" column="1"><widget class="QSpinBox" name="spn1_exp"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="lbl1_gain"><property name="text"><string>Gain</string></property></widget></item>
+          <item row="1" column="1"><widget class="QDoubleSpinBox" name="spn1_gain"><property name="maximum"><number>48.0</number></property><property name="value"><number>1.0</number></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="lbl1_rate"><property name="text"><string>Line Rate (Hz)</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="spn1_rate"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="lbl1_res"><property name="text"><string>Resolution</string></property></widget></item>
+          <item row="3" column="1"><widget class="QComboBox" name="cbo1_res"><item><property name="text"><string>4096 x 1</string></property></item><item><property name="text"><string>2048 x 1</string></property></item></widget></item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tabCam2">
+         <attribute name="title"><string>Camera 2</string></attribute>
+         <layout class="QFormLayout" name="formCam2">
+          <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+          <item row="0" column="0"><widget class="QLabel" name="lbl2_exp"><property name="text"><string>Exposure Time (µs)</string></property></widget></item>
+          <item row="0" column="1"><widget class="QSpinBox" name="spn2_exp"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="lbl2_gain"><property name="text"><string>Gain</string></property></widget></item>
+          <item row="1" column="1"><widget class="QDoubleSpinBox" name="spn2_gain"><property name="maximum"><number>48.0</number></property><property name="value"><number>1.0</number></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="lbl2_rate"><property name="text"><string>Line Rate (Hz)</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="spn2_rate"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="lbl2_res"><property name="text"><string>Resolution</string></property></widget></item>
+          <item row="3" column="1"><widget class="QComboBox" name="cbo2_res"><item><property name="text"><string>4096 x 1</string></property></item><item><property name="text"><string>2048 x 1</string></property></item></widget></item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tabCam3">
+         <attribute name="title"><string>Camera 3</string></attribute>
+         <layout class="QFormLayout" name="formCam3">
+          <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+          <item row="0" column="0"><widget class="QLabel" name="lbl3_exp"><property name="text"><string>Exposure Time (µs)</string></property></widget></item>
+          <item row="0" column="1"><widget class="QSpinBox" name="spn3_exp"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="lbl3_gain"><property name="text"><string>Gain</string></property></widget></item>
+          <item row="1" column="1"><widget class="QDoubleSpinBox" name="spn3_gain"><property name="maximum"><number>48.0</number></property><property name="value"><number>1.0</number></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="lbl3_rate"><property name="text"><string>Line Rate (Hz)</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="spn3_rate"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="lbl3_res"><property name="text"><string>Resolution</string></property></widget></item>
+          <item row="3" column="1"><widget class="QComboBox" name="cbo3_res"><item><property name="text"><string>4096 x 1</string></property></item><item><property name="text"><string>2048 x 1</string></property></item></widget></item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tabCam4">
+         <attribute name="title"><string>Camera 4</string></attribute>
+         <layout class="QFormLayout" name="formCam4">
+          <property name="contentsMargins"><number>8</number><number>8</number><number>8</number><number>8</number></property>
+          <item row="0" column="0"><widget class="QLabel" name="lbl4_exp"><property name="text"><string>Exposure Time (µs)</string></property></widget></item>
+          <item row="0" column="1"><widget class="QSpinBox" name="spn4_exp"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="lbl4_gain"><property name="text"><string>Gain</string></property></widget></item>
+          <item row="1" column="1"><widget class="QDoubleSpinBox" name="spn4_gain"><property name="maximum"><number>48.0</number></property><property name="value"><number>1.0</number></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="lbl4_rate"><property name="text"><string>Line Rate (Hz)</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="spn4_rate"><property name="maximum"><number>100000</number></property><property name="value"><number>5000</number></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="lbl4_res"><property name="text"><string>Resolution</string></property></widget></item>
+          <item row="3" column="1"><widget class="QComboBox" name="cbo4_res"><item><property name="text"><string>4096 x 1</string></property></item><item><property name="text"><string>2048 x 1</string></property></item></widget></item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+      <!-- Calibration group -->
+      <item>
+       <widget class="QGroupBox" name="grpCalibration">
+        <property name="title"><string>Calibration</string></property>
+        <layout class="QFormLayout" name="calibLayout">
+         <property name="contentsMargins"><number>8</number><number>16</number><number>8</number><number>8</number></property>
+         <item row="0" column="0"><widget class="QLabel" name="lblPixelSize"><property name="text"><string>Pixel Size (µm)</string></property></widget></item>
+         <item row="0" column="1"><widget class="QDoubleSpinBox" name="spnPixelSize"><property name="value"><number>7.0</number></property><property name="singleStep"><double>0.1</double></property></widget></item>
+         <item row="1" column="0"><widget class="QLabel" name="lblDistortion"><property name="text"><string>Distortion Correction</string></property></widget></item>
+         <item row="1" column="1"><widget class="QCheckBox" name="chkDistortion"><property name="text"><string>Enable</string></property></widget></item>
+         <item row="2" column="0"><widget class="QLabel" name="lblTrigger"><property name="text"><string>Trigger Mode</string></property></widget></item>
+         <item row="2" column="1"><widget class="QComboBox" name="cboTrigger"><item><property name="text"><string>Free Run</string></property></item><item><property name="text"><string>External</string></property></item><item><property name="text"><string>Software</string></property></item></widget></item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

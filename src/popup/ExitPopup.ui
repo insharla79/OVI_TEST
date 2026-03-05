@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ExitPopup</class>
+ <widget class="QDialog" name="ExitPopup">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>400</width><height>180</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>종료 확인</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog#ExitPopup {
+    background-color: #1a1a2e;
+    border: 2px solid #7f1d1d;
+    border-radius: 8px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>24</number><number>24</number><number>24</number><number>20</number></property>
+   <property name="spacing"><number>16</number></property>
+   <!-- Icon + Message -->
+   <item>
+    <layout class="QHBoxLayout" name="msgLayout">
+     <item>
+      <widget class="QLabel" name="lblIcon">
+       <property name="text"><string>&#9888;</string></property>
+       <property name="styleSheet"><string notr="true">color: #ef4444; font-size: 32px;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lblMessage">
+       <property name="text"><string>정말로 OVI 프로그램을 종료하시겠습니까?</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="styleSheet"><string notr="true">color: #e0e0e0; font-size: 13px;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <!-- Buttons -->
+   <item>
+    <layout class="QHBoxLayout" name="btnLayout">
+     <item>
+      <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnCancel">
+       <property name="text"><string>취소</string></property>
+       <property name="minimumWidth"><number>90</number></property>
+       <property name="minimumHeight"><number>36</number></property>
+       <property name="styleSheet">
+        <string notr="true">background-color: #16213e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 4px; font-size: 13px;</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnExit">
+       <property name="text"><string>종료</string></property>
+       <property name="minimumWidth"><number>90</number></property>
+       <property name="minimumHeight"><number>36</number></property>
+       <property name="styleSheet">
+        <string notr="true">background-color: #7f1d1d; color: #ef4444; border: 1px solid #ef4444; border-radius: 4px; font-size: 13px; font-weight: bold;</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

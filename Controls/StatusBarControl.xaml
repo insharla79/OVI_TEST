@@ -1,0 +1,34 @@
+<UserControl x:Class="OVI.Controls.StatusBarControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="40">
+    <Border Background="{StaticResource BrushTitleBar}"
+            BorderBrush="{StaticResource BrushBorder}"
+            BorderThickness="0,2,0,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+            <!-- 저장 용량 -->
+            <TextBlock Text="Drive:" Margin="0,0,6,0"
+                       Foreground="{StaticResource BrushTextMuted}"/>
+            <ProgressBar x:Name="pbDrive" Width="100" Value="45" Margin="0,0,6,0"/>
+            <TextBlock x:Name="txtDrive" Text="45%" Margin="0,0,24,0"
+                       Foreground="{StaticResource BrushTextMuted}"/>
+
+            <!-- Auto Delete -->
+            <TextBlock Text="Auto Delete:" Margin="0,0,6,0"
+                       Foreground="{StaticResource BrushTextMuted}"/>
+            <TextBlock x:Name="txtAutoDelete" Text="ON" Foreground="{StaticResource BrushAccent}"
+                       Margin="0,0,24,0"/>
+
+            <!-- 불량 수 -->
+            <TextBlock Text="Defects:" Margin="0,0,6,0"
+                       Foreground="{StaticResource BrushTextMuted}"/>
+            <TextBlock x:Name="txtDefects" Text="0" Foreground="{StaticResource BrushText}"
+                       Margin="0,0,24,0"/>
+
+            <!-- FPS -->
+            <TextBlock Text="FPS:" Margin="0,0,6,0"
+                       Foreground="{StaticResource BrushTextMuted}"/>
+            <TextBlock x:Name="txtFps" Text="0.0" Foreground="{StaticResource BrushText}"/>
+        </StackPanel>
+    </Border>
+</UserControl>

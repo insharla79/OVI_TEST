@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>InterlockView</class>
+ <widget class="QWidget" name="InterlockView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>12</number><number>12</number><number>12</number><number>12</number></property>
+   <property name="spacing"><number>8</number></property>
+   <!-- Header -->
+   <item>
+    <widget class="QLabel" name="lblTitle">
+     <property name="text"><string>Interlock 설정</string></property>
+     <property name="styleSheet"><string notr="true">color: #00b4d8; font-size: 14px; font-weight: bold;</string></property>
+    </widget>
+   </item>
+   <!-- Table -->
+   <item>
+    <widget class="QTableWidget" name="tableInterlock">
+     <property name="rowCount"><number>0</number></property>
+     <property name="columnCount"><number>4</number></property>
+     <attribute name="horizontalHeaderStretchLastSection"><bool>false</bool></attribute>
+    </widget>
+   </item>
+   <!-- Buttons -->
+   <item>
+    <layout class="QHBoxLayout" name="btnLayout">
+     <item>
+      <spacer>
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnLoad">
+       <property name="text"><string>Load</string></property>
+       <property name="minimumWidth"><number>100</number></property>
+       <property name="styleSheet"><string notr="true">background-color: #1a2a3a; color: #00b4d8; border: 1px solid #00b4d8; border-radius: 4px; padding: 6px 16px;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSave">
+       <property name="text"><string>Save</string></property>
+       <property name="minimumWidth"><number>100</number></property>
+       <property name="styleSheet"><string notr="true">background-color: #1a3a1a; color: #4ade80; border: 1px solid #4ade80; border-radius: 4px; padding: 6px 16px;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

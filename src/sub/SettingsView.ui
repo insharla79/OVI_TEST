@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsView</class>
+ <widget class="QWidget" name="SettingsView">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="contentsMargins"><number>12</number><number>12</number><number>12</number><number>12</number></property>
+   <property name="spacing"><number>8</number></property>
+   <!-- Content area -->
+   <item>
+    <layout class="QHBoxLayout" name="contentLayout">
+     <property name="spacing"><number>12</number></property>
+     <!-- Left: Client Settings -->
+     <item>
+      <widget class="QGroupBox" name="grpClient">
+       <property name="title"><string>Client Settings</string></property>
+       <layout class="QFormLayout" name="clientLayout">
+        <property name="contentsMargins"><number>12</number><number>20</number><number>12</number><number>12</number></property>
+        <property name="verticalSpacing"><number>10</number></property>
+        <!-- System paths -->
+        <item row="0" column="0">
+         <widget class="QLabel" name="lblImagePath"><property name="text"><string>이미지 경로</string></property></widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="editImagePath"><property name="text"><string>C:/OVI/Images</string></property></widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="lblLogPath"><property name="text"><string>로그 경로</string></property></widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="editLogPath"><property name="text"><string>C:/OVI/Logs</string></property></widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lblRecipePath"><property name="text"><string>Recipe 경로</string></property></widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="editRecipePath"><property name="text"><string>C:/OVI/Recipe</string></property></widget>
+        </item>
+        <!-- Separator label -->
+        <item row="3" column="0" colspan="2">
+         <widget class="QLabel" name="lblNetworkTitle">
+          <property name="text"><string>네트워크</string></property>
+          <property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold; padding-top: 8px;</string></property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="lblHostIP"><property name="text"><string>HOST IP</string></property></widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QLineEdit" name="editHostIP"><property name="text"><string>192.168.0.1</string></property></widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="lblHostPort"><property name="text"><string>HOST Port</string></property></widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QSpinBox" name="spnHostPort">
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>65535</number></property>
+          <property name="value"><number>5000</number></property>
+         </widget>
+        </item>
+        <item row="6" column="0">
+         <widget class="QLabel" name="lblClientID"><property name="text"><string>Client ID</string></property></widget>
+        </item>
+        <item row="6" column="1">
+         <widget class="QLineEdit" name="editClientID"><property name="text"><string>OVI_01</string></property></widget>
+        </item>
+        <item row="7" column="0">
+         <widget class="QLabel" name="lblZoneID"><property name="text"><string>Zone ID</string></property></widget>
+        </item>
+        <item row="7" column="1">
+         <widget class="QSpinBox" name="spnZoneID">
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>99</number></property>
+          <property name="value"><number>1</number></property>
+         </widget>
+        </item>
+        <!-- Image save settings -->
+        <item row="8" column="0" colspan="2">
+         <widget class="QLabel" name="lblImageSaveTitle">
+          <property name="text"><string>이미지 저장</string></property>
+          <property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold; padding-top: 8px;</string></property>
+         </widget>
+        </item>
+        <item row="9" column="0">
+         <widget class="QLabel" name="lblAutoSave"><property name="text"><string>Auto Save</string></property></widget>
+        </item>
+        <item row="9" column="1">
+         <widget class="QCheckBox" name="chkAutoSave"><property name="text"><string>Enable</string></property></widget>
+        </item>
+        <item row="10" column="0">
+         <widget class="QLabel" name="lblFormat"><property name="text"><string>Format</string></property></widget>
+        </item>
+        <item row="10" column="1">
+         <widget class="QComboBox" name="cboFormat">
+          <item><property name="text"><string>BMP</string></property></item>
+          <item><property name="text"><string>PNG</string></property></item>
+          <item><property name="text"><string>JPEG</string></property></item>
+          <item><property name="text"><string>TIFF</string></property></item>
+         </widget>
+        </item>
+        <item row="11" column="0">
+         <widget class="QLabel" name="lblRetention"><property name="text"><string>보관 기간 (일)</string></property></widget>
+        </item>
+        <item row="11" column="1">
+         <widget class="QSpinBox" name="spnRetention">
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>365</number></property>
+          <property name="value"><number>30</number></property>
+         </widget>
+        </item>
+        <item row="12" column="0">
+         <widget class="QLabel" name="lblNGOnly"><property name="text"><string>NG Only</string></property></widget>
+        </item>
+        <item row="12" column="1">
+         <widget class="QCheckBox" name="chkNGOnly"><property name="text"><string>NG 이미지만 저장</string></property></widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <!-- Right: Monitor cards -->
+     <item>
+      <widget class="QGroupBox" name="grpMonitor">
+       <property name="title"><string>System Monitor</string></property>
+       <property name="maximumWidth"><number>300</number></property>
+       <layout class="QVBoxLayout" name="monitorLayout">
+        <property name="contentsMargins"><number>12</number><number>20</number><number>12</number><number>12</number></property>
+        <property name="spacing"><number>12</number></property>
+        <!-- CPU card -->
+        <item>
+         <widget class="QWidget" name="cardCPU" native="true">
+          <layout class="QVBoxLayout" name="cpuLayout">
+           <item><widget class="QLabel" name="lblCPUTitle"><property name="text"><string>CPU</string></property><property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold;</string></property></widget></item>
+           <item><widget class="QProgressBar" name="barCPU"><property name="value"><number>0</number></property></widget></item>
+           <item><widget class="QLabel" name="lblCPUVal"><property name="text"><string>0 %</string></property><property name="alignment"><set>Qt::AlignRight</set></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <!-- Memory card -->
+        <item>
+         <widget class="QWidget" name="cardMemory" native="true">
+          <layout class="QVBoxLayout" name="memLayout">
+           <item><widget class="QLabel" name="lblMemTitle"><property name="text"><string>Memory</string></property><property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold;</string></property></widget></item>
+           <item><widget class="QProgressBar" name="barMemory"><property name="value"><number>0</number></property></widget></item>
+           <item><widget class="QLabel" name="lblMemVal"><property name="text"><string>0 / 0 GB</string></property><property name="alignment"><set>Qt::AlignRight</set></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <!-- GPU card -->
+        <item>
+         <widget class="QWidget" name="cardGPU" native="true">
+          <layout class="QVBoxLayout" name="gpuLayout">
+           <item><widget class="QLabel" name="lblGPUTitle"><property name="text"><string>GPU</string></property><property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold;</string></property></widget></item>
+           <item><widget class="QProgressBar" name="barGPU"><property name="value"><number>0</number></property></widget></item>
+           <item><widget class="QLabel" name="lblGPUVal"><property name="text"><string>0 %</string></property><property name="alignment"><set>Qt::AlignRight</set></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <!-- Disk card -->
+        <item>
+         <widget class="QWidget" name="cardDisk" native="true">
+          <layout class="QVBoxLayout" name="diskLayout">
+           <item><widget class="QLabel" name="lblDiskTitle"><property name="text"><string>Disk</string></property><property name="styleSheet"><string notr="true">color: #00b4d8; font-weight: bold;</string></property></widget></item>
+           <item><widget class="QProgressBar" name="barDisk"><property name="value"><number>0</number></property></widget></item>
+           <item><widget class="QLabel" name="lblDiskVal"><property name="text"><string>0 / 0 GB</string></property><property name="alignment"><set>Qt::AlignRight</set></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <!-- Save/Load buttons -->
+   <item>
+    <layout class="QHBoxLayout" name="btnLayout">
+     <item>
+      <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnLoad">
+       <property name="text"><string>Load</string></property>
+       <property name="minimumWidth"><number>100</number></property>
+       <property name="styleSheet"><string notr="true">background-color: #1a2a3a; color: #00b4d8; border: 1px solid #00b4d8; border-radius: 4px; padding: 6px 16px;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSave">
+       <property name="text"><string>Save</string></property>
+       <property name="minimumWidth"><number>100</number></property>
+       <property name="styleSheet"><string notr="true">background-color: #1a3a1a; color: #4ade80; border: 1px solid #4ade80; border-radius: 4px; padding: 6px 16px;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

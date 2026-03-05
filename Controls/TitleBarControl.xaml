@@ -1,0 +1,92 @@
+<UserControl x:Class="OVI.Controls.TitleBarControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="70">
+    <Border Background="{StaticResource BrushTitleBar}"
+            BorderBrush="{StaticResource BrushBorder}"
+            BorderThickness="0,0,0,2">
+        <Grid Margin="16,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>  <!-- 로고 -->
+                <ColumnDefinition Width="*"/>     <!-- 상태 그리드 -->
+                <ColumnDefinition Width="Auto"/>  <!-- 버튼 영역 -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 로고 / 제목 -->
+            <StackPanel Grid.Column="0" Orientation="Vertical"
+                        VerticalAlignment="Center" Margin="0,0,24,0">
+                <TextBlock Text="DE&amp;T" FontSize="20" FontWeight="Bold"
+                           Foreground="{StaticResource BrushAccent}"/>
+                <TextBlock x:Name="txtVersion" Text="OVI_Ver5.20260210"
+                           FontSize="10" Foreground="{StaticResource BrushTextMuted}"/>
+            </StackPanel>
+
+            <!-- 연결 상태 그리드 (HOST / Cam1~4 / Seq) -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal"
+                        VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- HOST -->
+                <Border x:Name="bdHost" Width="72" Height="28" CornerRadius="4"
+                        Background="#1a3a1a" BorderBrush="#2d6a2d" BorderThickness="1"
+                        Margin="4,0">
+                    <TextBlock Text="HOST" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="11"
+                               Foreground="#4ade80" FontWeight="SemiBold"/>
+                </Border>
+                <!-- Cam 1 -->
+                <Border x:Name="bdCam1" Width="60" Height="28" CornerRadius="4"
+                        Background="#3c3c3c" BorderBrush="{StaticResource BrushBorder}"
+                        BorderThickness="1" Margin="4,0">
+                    <TextBlock Text="Cam 1" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="11"
+                               Foreground="{StaticResource BrushTextMuted}"/>
+                </Border>
+                <!-- Cam 2 -->
+                <Border x:Name="bdCam2" Width="60" Height="28" CornerRadius="4"
+                        Background="#3c3c3c" BorderBrush="{StaticResource BrushBorder}"
+                        BorderThickness="1" Margin="4,0">
+                    <TextBlock Text="Cam 2" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="11"
+                               Foreground="{StaticResource BrushTextMuted}"/>
+                </Border>
+                <!-- Cam 3 -->
+                <Border x:Name="bdCam3" Width="60" Height="28" CornerRadius="4"
+                        Background="#3c3c3c" BorderBrush="{StaticResource BrushBorder}"
+                        BorderThickness="1" Margin="4,0">
+                    <TextBlock Text="Cam 3" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="11"
+                               Foreground="{StaticResource BrushTextMuted}"/>
+                </Border>
+                <!-- Cam 4 -->
+                <Border x:Name="bdCam4" Width="60" Height="28" CornerRadius="4"
+                        Background="#3c3c3c" BorderBrush="{StaticResource BrushBorder}"
+                        BorderThickness="1" Margin="4,0">
+                    <TextBlock Text="Cam 4" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="11"
+                               Foreground="{StaticResource BrushTextMuted}"/>
+                </Border>
+                <!-- Seq -->
+                <Border Width="80" Height="28" CornerRadius="4"
+                        Background="#3c3c3c" BorderBrush="{StaticResource BrushBorder}"
+                        BorderThickness="1" Margin="12,0,4,0">
+                    <TextBlock x:Name="txtSeq" Text="SEQ: ---"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="11" Foreground="{StaticResource BrushTextMuted}"/>
+                </Border>
+            </StackPanel>
+
+            <!-- 날짜/시간 + 버튼 -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="txtDateTime" Text="2026-02-10 00:00:00"
+                           FontSize="12" Foreground="{StaticResource BrushTextMuted}"
+                           VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <Button x:Name="btnSettings" Content="⚙ 설정"
+                        Width="72" Height="32" Margin="0,0,8,0"
+                        Click="BtnSettings_Click"/>
+                <Button x:Name="btnExit" Content="✕ 종료"
+                        Width="72" Height="32"
+                        BorderBrush="#7f1d1d" Foreground="#f87171"
+                        Click="BtnExit_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

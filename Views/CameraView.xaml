@@ -1,0 +1,65 @@
+<Page x:Class="OVI.Views.CameraView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BrushBackground}">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 좌측: 카메라 프리뷰 + 액션 버튼 -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="Black"
+                    BorderBrush="{StaticResource BrushBorder}" BorderThickness="1">
+                <TextBlock Text="LIVE PREVIEW" Foreground="#333" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="LIVE"  Width="80" Margin="0,0,6,0" Click="BtnLive_Click"/>
+                <Button Content="STOP"  Width="80" Margin="0,0,6,0" Click="BtnStop_Click"/>
+                <Button Content="GRAB"  Width="80" Margin="0,0,6,0" Click="BtnGrab_Click"/>
+                <Button Content="SAVE"  Width="80" Click="BtnSave_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="txtStatus" Grid.Row="2" Text="● STOPPED"
+                       Foreground="#888" Margin="0,6,0,0"/>
+        </Grid>
+
+        <!-- 우측: 카메라 파라미터 탭 -->
+        <TabControl Grid.Column="2">
+            <TabItem Header="Camera 1"><ScrollViewer><StackPanel Margin="12" x:Name="camParams1">
+                <GroupBox Header="Exposure" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="Exposure Time (μs)"/>
+                        <Slider Minimum="10" Maximum="100000" Value="10000" Margin="0,4,0,0"/>
+                        <TextBox Text="10000" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Gain" Margin="0,0,0,8">
+                    <StackPanel>
+                        <Slider Minimum="0" Maximum="24" Value="0" Margin="0,4,0,0"/>
+                        <TextBox Text="0.0 dB" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Resolution">
+                    <StackPanel>
+                        <ComboBox Margin="0,4,0,0">
+                            <ComboBoxItem Content="1920 × 1080" IsSelected="True"/>
+                            <ComboBoxItem Content="1280 × 720"/>
+                            <ComboBoxItem Content="640 × 480"/>
+                        </ComboBox>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel></ScrollViewer></TabItem>
+            <TabItem Header="Camera 2"><TextBlock Text="Camera 2 params" Margin="12" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+            <TabItem Header="Camera 3"><TextBlock Text="Camera 3 params" Margin="12" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+            <TabItem Header="Camera 4"><TextBlock Text="Camera 4 params" Margin="12" Foreground="{StaticResource BrushTextMuted}"/></TabItem>
+        </TabControl>
+    </Grid>
+</Page>
